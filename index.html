@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>به یاد استاد</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: #f3f3f3;
+            color: #333;
+            line-height: 2;
+        }
+
+        .container {
+            width: 96%;
+            max-width: 1500px;
+            margin: 40px auto;
+            padding: 15px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 45px 30px;
+            background: #fff;
+            border-top: 4px solid #555;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .symbol {
+            font-size: 42px;
+            color: #777;
+            margin-bottom: 15px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .header p {
+            width: 75%;
+            max-width: 1250px;
+            margin: 0 auto;
+            font-size: 17px;
+            line-height: 1.8;
+            color: #555;
+            text-align: justify;
+        }
+
+        .header p + p {
+            margin-top: 15px;
+        }
+
+        .family {
+            margin-top: 30px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .divider {
+            width: 70%;
+            height: 2px;
+            background: #888;
+            margin: 35px auto;
+        }
+
+        .profile-photo {
+            width: 320px;
+            height: 358px;
+            margin: 0 auto 25px;
+            padding: 6px;
+            background: #fff;
+            border: 1px solid #bbb;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+        }
+
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .photo {
+            background: #fff;
+            padding: 0;
+            border: 1px solid #ccc;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            transition: 0.3s;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .photo:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.15);
+        }
+
+        .photo img {
+            width: 100%;
+            height: 240px;
+            display: block;
+            object-fit: contain;
+            filter: grayscale(100%);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 25px;
+            border-top: 1px solid #ccc;
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* Image Viewer */
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.92);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 85vh;
+            border: 5px solid #fff;
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            left: 30px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                width: 100%;
+                margin: 15px auto;
+                padding: 10px;
+            }
+
+            .header {
+                padding: 30px 18px;
+            }
+
+            .header h1 {
+                font-size: 23px;
+            }
+
+            .header p {
+                font-size: 15px;
+                line-height: 2.2;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .photo {
+                padding: 6px;
+            }
+
+            .photo img {
+                height: 170px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .photo img {
+                height: 230px;
+            }
+
+            .profile-photo {
+                width: 260px;
+                height: 290px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="header">
+
+        <div class="profile-photo">
+            <img src="images/photo.jpg" alt="تصویر یادبود" onclick="showImage(this)">
+        </div>
+
+        <h1>به یاد استاد مختار رمضان‌زاده</h1>
+
+        <p>
+            هیچ‌گاه فرصت نشد آن‌طور که شایسته است، از زحماتتان و تمام
+            آموخته‌هایی که به ما هدیه دادید، قدردانی کنیم.
+            شما فراتر از یک استاد، تأثیری ماندگار در مسیر زندگی و
+            خاطرات ما به یادگار گذاشتید.
+  
+            کاش فرصت بیشتری داشتیم تا باز هم از شما بیاموزیم و
+            حضورتان را در کلاس تجربه کنیم؛ اما افسوس که از این پس،
+            تنها خاطراتتان برایمان باقی خواهد ماند.
+        </p>
+
+        <p>
+            هنوز آخرین ارائه‌ای که به گروه ما سپرده بودید، باقی مانده است.
+            امیدوارم بتوانم آن را با تمام وجود به پایان برسانم؛
+            نه صرفاً به‌عنوان یک وظیفه درسی، بلکه به‌عنوان ادای احترام
+            به استادی که هرگز فراموش نخواهد شد.
+        </p>
+
+        <p>
+            روحتان شاد و یادتان تا ابد گرامی،
+            استاد رمضان‌زاده عزیز... 🖤🖤🖤
+        </p>
+
+        <div class="family">
+            خدمت خانواده محترم، همکاران و دانش‌آموزان داغدار استاد
+            <br>
+            تسلیت و همدردی صمیمانه خود را ابراز می‌داریم.
+        </div>
+
+    </header>
+
+    <div class="divider"></div>
+
+    <section class="gallery">
+
+        <div class="photo"><img src="images/photo1.jpg" alt="تصویر یادبود" onclick="showImage(this)"></div>
+        <div class="photo"><img src="images/photo2.jpg" alt="تصویر یادبود" onclick="showImage(this)"></div>
+        <div class="photo"><img src="images/photo3.jpg" alt="تصویر یادبود" onclick="showImage(this)"></div>
+        <div class="photo"><img src="images/photo4.jpg" alt="تصویر یادبود" onclick="showImage(this)"></div>
+        <div class="photo"><img src="images/photo5.jpg" alt="تصویر یادبود" onclick="showImage(this)"></div>
+        <div class="photo"><img src="images/photo6.jpg" alt="تصویر یادبود" onclick="showImage(this)"></div>
+        <div class="photo"><img src="images/photo7.jpg" alt="تصویر یادبود" onclick="showImage(this)"></div>
+        <div class="photo"><img src="images/photo8.jpg" alt="تصویر یادبود" onclick="showImage(this)"></div>
+        <div class="photo"><img src="images/photo9.jpg" alt="تصویر یادبود" onclick="showImage(this)"></div>
+
+    </section>
+
+    <footer class="footer">
+        یادشان گرامی و نامشان جاودان
+    </footer>
+
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeImage()">
+    <span class="close">&times;</span>
+    <img id="largeImage" src="" alt="نمایش تصویر">
+</div>
+
+<script>
+    function showImage(img) {
+        document.getElementById('largeImage').src = img.src;
+        document.getElementById('lightbox').style.display = 'flex';
+    }
+
+    function closeImage() {
+        document.getElementById('lightbox').style.display = 'none';
+    }
+
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            closeImage();
+        }
+    });
+</script>
+
+</body>
+</html>
